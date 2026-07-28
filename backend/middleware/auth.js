@@ -1,20 +1,19 @@
 const jwt = require('jsonwebtoken');
+const { env } = require('../config/env');
+const { ApiError } = require('./errorHandler');
 
-module.exports = function(req, res, next) {
-  // Get token from header
+module.exports = function auth(req, res, next) {
   const token = req.header('x-auth-token') || req.headers.authorization?.split(' ')[1];
 
-  // Check if not token
   if (!token) {
-    return res.status(401).json({ msg: 'No token, authorization denied' });
+    return next(new ApiError(401, 'NO_TOKEN', 'No token, authorization denied'));
   }
 
-  // Verify token
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret123');
+    const decoded = jwt.verify(token, env.JWT_SECRET);
     req.user = decoded.user;
     next();
   } catch (err) {
-    res.status(401).json({ msg: 'Token is not valid' });
+    next(new ApiError(401, 'INVALID_TOKEN', 'Token is not valid'));
   }
 };

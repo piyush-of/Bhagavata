@@ -126,3 +126,75 @@
   -webkit-backdrop-filter: blur(24px);
   box-shadow: var(--ambient-shadow);
 }
+
+/* Toast notifications */
+.toast-stack {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 1000;
+  max-width: 320px;
+}
+
+.toast {
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.75rem;
+  box-shadow: var(--ambient-shadow);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+  color: var(--color-on-primary);
+  animation: toast-in 0.2s ease-out;
+}
+
+.toast-success { background: var(--color-tertiary); }
+.toast-error { background: var(--color-error); }
+.toast-info { background: var(--color-primary); }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Theme toggle */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--color-primary);
+}
+
+/* Search bar on Library page */
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.search-bar input {
+  flex: 1;
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+}
+
+.verse-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.verse-sanskrit { font-family: var(--font-serif); font-size: 1.1rem; white-space: pre-line; }
+.verse-transliteration { font-style: italic; color: var(--color-on-surface-variant); }
+.verse-actions { display: flex; justify-content: flex-end; }
+.bookmark-btn { background: none; border: none; cursor: pointer; color: var(--color-outline); }
+.bookmark-btn.active { color: var(--color-primary); }
+
+.pagination { display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 2rem; }
+
+.empty-state, .error-state { text-align: center; padding: 2rem; color: var(--color-on-surface-variant); }
+.error-state { color: var(--color-error); }

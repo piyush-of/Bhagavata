@@ -4,17 +4,23 @@ const meditationSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: true
+    required: true,
+    index: true,
   },
   durationMinutes: {
     type: Number,
-    required: true
+    required: true,
+    min: 1,
+    max: 240,
   },
   dateCompleted: {
     type: Date,
-    default: Date.now
+    default: Date.now,
   },
-  notes: String
+  notes: {
+    type: String,
+    maxlength: 500,
+  },
 });
 
 module.exports = mongoose.model('Meditation', meditationSchema);

@@ -38,6 +38,38 @@
   --font-sans: 'Manrope', sans-serif;
 }
 
+/* Dark theme — toggled via the ThemeToggle component (data-theme attribute
+   on <html>), persisted to localStorage and, when logged in, to the user's
+   saved preferences. */
+:root[data-theme='dark'] {
+  --color-background: #17140d;
+  --color-surface: #17140d;
+  --color-surface-container-low: #1e1a11;
+  --color-surface-container: #262015;
+  --color-surface-container-high: #2e2719;
+  --color-surface-container-highest: #362e1e;
+
+  --color-primary: #ffb870;
+  --color-primary-container: #bd5600;
+  --color-on-primary: #4a2400;
+
+  --color-secondary: #e9c349;
+  --color-secondary-container: #574400;
+  --color-on-secondary-container: #fed65b;
+  --color-secondary-fixed-dim: #e9c349;
+
+  --color-tertiary: #8fd382;
+  --color-tertiary-container: #396632;
+
+  --color-on-surface: #ece4d5;
+  --color-on-surface-variant: #d0bcab;
+
+  --color-outline: #a68d7d;
+  --color-outline-variant: #4a3b30;
+
+  --color-error: #ffb4ab;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
